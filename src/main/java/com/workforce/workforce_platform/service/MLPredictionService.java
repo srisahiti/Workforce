@@ -23,8 +23,7 @@ public class MLPredictionService {
             String projectType,
             double skillMatch) {
 
-        String url = "http://127.0.0.1:5000/predict";
-
+        String url = "https://workforce-ml.onrender.com/predict";
         Map<String, Object> request = new HashMap<>();
 
         request.put("experience", experience);
