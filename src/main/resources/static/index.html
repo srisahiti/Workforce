@@ -3,438 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Workforce Platform - Login</title>
-
+    <title>Workforce Intelligence - Login</title>
     <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #111827, #1e3a8a);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .login-container {
-            width: 420px;
-            background: white;
-            border-radius: 18px;
-            padding: 40px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-        }
-
-        .logo {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .logo h1 {
-            margin: 0;
-            color: #111827;
-            font-size: 27px;
-        }
-
-        .logo p {
-            margin-top: 8px;
-            color: #6b7280;
-            font-size: 14px;
-        }
-
-        .login-title {
-            font-size: 20px;
-            color: #111827;
-            margin-bottom: 20px;
-        }
-
-        .role-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .role-button {
-            padding: 12px;
-            border: 2px solid #e5e7eb;
-            background: #f8fafc;
-            color: #374151;
-            border-radius: 9px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .role-button.active {
-            border-color: #2563eb;
-            background: #eff6ff;
-            color: #2563eb;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 7px;
-            font-size: 13px;
-            color: #374151;
-            font-weight: 600;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 9px;
-            margin-bottom: 16px;
-            font-size: 14px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
-        }
-
-        .login-button {
-            width: 100%;
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 13px;
-            border-radius: 9px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .login-button:hover {
-            opacity: 0.9;
-        }
-
-        .error {
-            color: #dc2626;
-            font-size: 13px;
-            margin-bottom: 15px;
-            display: none;
-        }
-
-        .info {
-            margin-top: 20px;
-            text-align: center;
-            color: #6b7280;
-            font-size: 12px;
-        }
-
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px;
+            font-family: Arial, sans-serif; background: linear-gradient(135deg, #111827, #1e3a8a); }
+        main { width: 100%; max-width: 400px; background: white; color: #111827; padding: 36px;
+            border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+        h1 { margin: 0; font-size: 26px; }
+        p { color: #6b7280; font-size: 14px; }
+        label { display: block; font-size: 13px; font-weight: bold; margin-top: 14px; }
+        input, button { width: 100%; padding: 12px; margin-top: 6px; border-radius: 9px; font-size: 14px; }
+        input { border: 1px solid #d1d5db; }
+        button { margin-top: 20px; border: 0; background: #2563eb; color: white; font-weight: bold; cursor: pointer; }
+        #error { color: #dc2626; min-height: 1em; }
+        a { color: #2563eb; }
     </style>
 </head>
-
 <body>
-
-<div class="login-container">
-
-    <div class="logo">
-        <h1>Workforce Intelligence</h1>
-        <p>Growth & Skill Planning Platform</p>
-    </div>
-
-    <div class="login-title">
-        Login
-    </div>
-
-    <div class="role-buttons">
-
-        <button
-                class="role-button active"
-                id="employeeRole"
-                onclick="selectRole('employee')">
-            Employee
-        </button>
-
-        <button
-                class="role-button"
-                id="managerRole"
-                onclick="selectRole('manager')">
-            Manager
-        </button>
-
-    </div>
-
-    <div id="errorMessage" class="error">
-        Invalid login details.
-    </div>
-
-    <form onsubmit="login(event); return false;">
-
-        <div id="employeeFields">
-
-            <label>Employee ID</label>
-
-            <input
-                    type="number"
-                    id="employeeId"
-                    placeholder="Enter your employee ID"
-                    required>
-
-        </div>
-
-        <div id="managerFields" style="display:none;">
-
-            <label>Manager Username</label>
-
-            <input
-                    type="text"
-                    id="managerUsername"
-                    placeholder="Enter username">
-
-            <label>Password</label>
-
-            <input
-                    type="password"
-                    id="managerPassword"
-                    placeholder="Enter password">
-
-        </div>
-
-        <button
-                type="submit"
-                class="login-button">
-            Login
-        </button>
-
+<main>
+    <h1>Workforce Intelligence</h1>
+    <p>Growth and skill planning platform</p>
+    <form id="form">
+        <label for="username">Employee ID or "manager"</label>
+        <input id="username" name="username" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button>Log in</button>
     </form>
-
-    <div class="info">
-        Secure access to your workforce dashboard
-    </div>
-
-</div>
-
-
-
+    <p id="error" role="alert"></p>
+    <p>New employee? <a href="/register.html">Register here</a></p>
+</main>
+<script src="/csrf.js"></script>
 <script>
-
-    let selectedRole = "employee";
-
-    function selectRole(role) {
-
-        selectedRole = role;
-
-        document.getElementById("employeeRole")
-            .classList.remove("active");
-
-        document.getElementById("managerRole")
-            .classList.remove("active");
-
-        if (role === "employee") {
-
-            document.getElementById("employeeRole")
-                .classList.add("active");
-
-            document.getElementById("employeeFields")
-                .style.display = "block";
-
-            document.getElementById("managerFields")
-                .style.display = "none";
-
-            document.getElementById("employeeId").required = true;
-            document.getElementById("managerUsername").required = false;
-            document.getElementById("managerPassword").required = false;
-
-        } else {
-
-            document.getElementById("managerRole")
-                .classList.add("active");
-
-            document.getElementById("employeeFields")
-                .style.display = "none";
-
-            document.getElementById("managerFields")
-                .style.display = "block";
-
-            document.getElementById("employeeId").required = false;
-            document.getElementById("managerUsername").required = true;
-            document.getElementById("managerPassword").required = true;
-        }
-    }
-
-
-    async function login(event) {
-
+    document.getElementById("form").onsubmit = async event => {
         event.preventDefault();
-
-        const errorMessage =
-            document.getElementById("errorMessage");
-
-        errorMessage.style.display = "none";
-
-        if (window.registeringEmployee) {
-
-            const employeeId =
-                Number(document.getElementById("newEmployeeId").value);
-
-            const name =
-                document.getElementById("employeeName").value;
-
-            const department =
-                document.getElementById("employeeDepartment").value;
-
-            const experience =
-                Number(document.getElementById("employeeExperience").value);
-
-            const skillsInput =
-                document.getElementById("employeeSkills").value;
-
-            const skills = skillsInput
-                .split(",")
-                .map(skill => ({
-                    skillName: skill.trim(),
-                    proficiency: "Intermediate"
-                }));
-
-            try {
-
-                const response = await fetch("/api/employees/register", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        employeeId: employeeId,
-                        name: name,
-                        department: department,
-                        experience: experience,
-                        performanceScore: 0,
-                        skills: skills
-                    })
-                });
-
-                if (!response.ok) {
-                    throw new Error("Registration failed");
-                }
-
-                const employee = await response.json();
-
-                window.location.href =
-                    "/employee.html?id=" + employee.employeeId;
-
-            } catch (error) {
-
-                errorMessage.innerText =
-                    "Unable to register employee. Please try again.";
-
-                errorMessage.style.display = "block";
-            }
-
-            return;
-        }
-
-
-        if (selectedRole === "manager") {
-
-            const username =
-                document.getElementById("managerUsername").value;
-
-            const password =
-                document.getElementById("managerPassword").value;
-
-
-            if (username === "manager" &&
-                password === "manager123") {
-
-                window.location.href = "/manager.html";
-
-            } else {
-
-                errorMessage.innerText =
-                    "Invalid manager username or password.";
-
-                errorMessage.style.display = "block";
-            }
-
-        }
-
-
-        else {
-
-            const employeeId =
-                document.getElementById("employeeId").value;
-
-            if (!employeeId) {
-                return;
-            }
-
-            try {
-
-                const response = await fetch("/api/employees/login", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ employeeId: Number(employeeId) })
-                });
-
-                if (response.ok) {
-
-                    const employee = await response.json();
-
-                    window.location.href =
-                        "/employee.html?id=" + employee.employeeId;
-
-                } else {
-
-                    // New employee
-                    showRegistrationForm(Number(employeeId));
-                }
-
-            } catch (error) {
-
-                errorMessage.innerText =
-                    "Unable to login. Please try again.";
-
-                errorMessage.style.display = "block";
-
-            }
-
-        }
-
-    }
-
-    function showRegistrationForm(employeeId) {
-
-        document.getElementById("employeeFields").innerHTML = `
-<label>Employee ID</label>
-<input type="number" id="newEmployeeId"
-       value="${employeeId}" readonly>
-
-<label>Name</label>
-<input type="text" id="employeeName"
-       placeholder="Enter your name" required>
-
-<label>Department</label>
-<input type="text" id="employeeDepartment"
-       placeholder="Enter your department" required>
-
-<label>Experience (Years)</label>
-<input type="number" id="employeeExperience"
-       placeholder="Enter experience" min="0" required>
-
-<label>Skills</label>
-<input type="text" id="employeeSkills"
-       placeholder="Example: Java, SQL, React" required>
-`;
-
-        document.querySelector(".login-title").innerText =
-            "First-Time Registration";
-
-        document.querySelector(".login-button").innerText =
-            "Register & Continue";
-
-        window.registeringEmployee = true;
-    }
-
+        const error = document.getElementById("error");
+        error.textContent = "";
+        const response = await fetch("/login", { method: "POST", body: new URLSearchParams(new FormData(event.target)) });
+        if (response.ok && !response.url.includes("error")) location.href = response.url;
+        else error.textContent = "Wrong username or password.";
+    };
 </script>
-
 </body>
 </html>

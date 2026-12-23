@@ -15,7 +15,10 @@ public class Skill {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long skillId;
 
+    @jakarta.validation.constraints.Pattern(regexp = "[^<>]*")
     private String skillName;
+
+    @jakarta.validation.constraints.Pattern(regexp = "[^<>]*")
     private String proficiency;
 
     public Skill(Long skillId, String skillName, String proficiency) {

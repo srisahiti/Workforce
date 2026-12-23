@@ -1,4 +1,4 @@
-```
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -221,12 +221,15 @@
             background: #b91c1c;
         }
     </style>
+    <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <header>
     <h1>Employee Dashboard</h1>
     <p>Workforce Growth & Skill Planning Platform</p>
-    <button class="logout-btn" onclick="window.location.href='/'">Logout</button>
+    <button onclick="window.location.href='/logout'">
+        Logout
+    </button>
 </header>
 
 <div class="container">
@@ -272,7 +275,7 @@
 </div>
 
 <footer>Workforce Growth & Skill Planning Platform</footer>
-
+<script src="/csrf.js"></script>
 <script>
     const params = new URLSearchParams(window.location.search);
     const employeeId = params.get("id");
@@ -521,7 +524,6 @@
 
     loadEmployee();
 </script>
+<script src="/dashboard.js"></script>
 </body>
 </html>
-
-```

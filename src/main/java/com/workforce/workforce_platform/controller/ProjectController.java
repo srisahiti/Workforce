@@ -2,7 +2,9 @@ package com.workforce.workforce_platform.controller;
 
 import com.workforce.workforce_platform.model.Project;
 import com.workforce.workforce_platform.service.ProjectService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -28,6 +30,9 @@ public class ProjectController {
 
     @PostMapping
     public Project addProject(@RequestBody Project project) {
+        if (projectService.getProjectById(project.getProjectId()) != null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT);
+        }
         return projectService.addProject(project);
     }
 

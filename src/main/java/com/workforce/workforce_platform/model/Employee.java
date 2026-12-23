@@ -1,5 +1,6 @@
 package com.workforce.workforce_platform.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -9,11 +10,16 @@ import java.util.List;
 
 @Entity
 public class Employee {
-
     @Id
     private int employeeId;
+
+    @jakarta.validation.constraints.Pattern(regexp = "[^<>]*")
     private String name;
+
+    @jakarta.validation.constraints.Pattern(regexp = "[^<>]*")
     private String department;
+
+
     private int experience;
     private double performanceScore;
 
@@ -68,6 +74,7 @@ public class Employee {
         return skills;
     }
 
+
     public void setEmployeeId(int employeeId) {
         this.employeeId = employeeId;
     }
@@ -98,4 +105,11 @@ public class Employee {
                 ", performanceScore=" + performanceScore +
                 '}';
     }
+
+    // import com.fasterxml.jackson.annotation.JsonProperty;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String password;
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
 }

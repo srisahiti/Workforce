@@ -13,7 +13,10 @@ public class Project {
     @Id
     private int projectId;
 
+    @jakarta.validation.constraints.Pattern(regexp = "[^<>]*")
     private String projectName;
+
+    @jakarta.validation.constraints.Pattern(regexp = "[^<>]*")
     private String department;
     private int duration;
 

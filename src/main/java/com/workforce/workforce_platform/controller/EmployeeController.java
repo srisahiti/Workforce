@@ -6,6 +6,7 @@ import com.workforce.workforce_platform.repository.RecommendationRepository;
 import com.workforce.workforce_platform.service.EmployeeService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Map;
@@ -15,15 +16,18 @@ import java.util.HashMap;
 @RequestMapping("/api/employees")
 public class EmployeeController {
 
+    private final PasswordEncoder passwordEncoder;
     private final EmployeeService employeeService;
     private final RecommendationRepository recommendationRepository;
 
     public EmployeeController(
             EmployeeService employeeService,
-            RecommendationRepository recommendationRepository) {
+            RecommendationRepository recommendationRepository,
+            PasswordEncoder passwordEncoder) {
 
         this.employeeService = employeeService;
         this.recommendationRepository = recommendationRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @GetMapping
@@ -36,25 +40,22 @@ public class EmployeeController {
         return employeeService.getEmployeeById(id);
     }
 
-    @PostMapping("/login")
-    public ResponseEntity<Employee> employeeLogin(
-            @RequestBody Employee employee) {
 
-        Employee existingEmployee =
-                employeeService.getEmployeeById(
-                        employee.getEmployeeId());
-
-        if (existingEmployee != null) {
-            return ResponseEntity.ok(existingEmployee);
-        }
-
-        return ResponseEntity.notFound().build();
-    }
 
     @PostMapping("/register")
-    public Employee registerEmployee(
-            @RequestBody Employee employee) {
-
+    public Employee registerEmployee(@RequestBody Employee employee) {
+        String password = employee.getPassword();
+        if (password == null || password.length() < 8 || password.length() > 64 || employee.getEmployeeId() <= 0) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST);
+        }
+        if (employeeService.getEmployeeById(employee.getEmployeeId()) != null) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.CONFLICT);
+        }
+        employee.setPerformanceScore(0);
+        if (employee.getSkills() != null) employee.getSkills().forEach(s -> s.setSkillId(null));
+        employee.setPassword(passwordEncoder.encode(password));
         return employeeService.addEmployee(employee);
     }
 
